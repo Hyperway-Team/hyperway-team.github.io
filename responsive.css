@@ -27,7 +27,7 @@
   .meter div { width: 74px }
   .steps { gap: 9px }
   .origin .copy { width: 285px }
-  .gold { font-size: 14px; gap: 10px }
+  .gold,.github { font-size: 14px; gap: 10px }
   .origin p { font-size: 16px }
   .copy { width: 49vw }
   ol { grid-template-columns: repeat(2,auto) }
@@ -48,7 +48,7 @@
   h1 { width: min(62vw,24svh,290px) }
   h1 span { font-size: clamp(11px,1.58svh,18px); letter-spacing: .42em; margin-top: 1.2svh }
   .origin p { font-size: clamp(15px,1.94svh,20px); margin: 2.3svh 0 3svh }
-  .gold { min-height: 48px; font-size: 15px; width: 60% }
+  .gold,.github { min-height: 48px; font-size: 15px }
   .controls { bottom: max(3svh,calc(env(safe-area-inset-bottom) + 8px)) }
   .scroll span,.steps span { display: none }
   .scroll { width: 44px; height: 44px; justify-content: center }
@@ -74,13 +74,13 @@
   .ability p { padding-bottom: 18px }
   figcaption { margin-top: 10px; font-size: 12px }
   #download { min-height: 82svh; background-position: 70% center }
-  #download > p { font-size: 13px }
-  .release p { max-width: 270px; text-wrap: balance }
+  .release { flex-direction: column; gap: 16px }
+  .release a { width: min(100%,252px) }
   footer { padding-block: 18px calc(18px + env(safe-area-inset-bottom)); row-gap: 4px }
 }
 @media (max-width: 374px), (max-height: 670px) and (orientation: portrait) {
   .origin .copy { width: 100% }
-  .gold { min-height: 44px; font-size: 14px }
+  .gold,.github { min-height: 44px; font-size: 14px; gap: 7px }
   .origin p { margin: 1.6svh 0 2svh; font-size: 14px }
   h1 { width: 24svh }
   .origin .landscape { height: 65% }
@@ -106,7 +106,7 @@
   h1 { width: 46vh; max-width: 88% }
   h1 span { font-size: 12px; margin-top: 1vh; letter-spacing: .38em }
   .origin p { font-size: 14px; margin: 2.6vh 0 3.5vh }
-  .gold { min-height: 42px; gap: 8px; font-size: 13px }
+  .gold,.github { min-height: 42px; gap: 8px; font-size: 13px }
   .gold svg { width: 16px }
   .controls { bottom: 9px }
   .copy { width: min(55vw,480px) }
@@ -124,7 +124,8 @@
   .features h2 { font-size: 32px }
   #playstyle { padding: 80px 5vw 40px }
   #download { padding: 70px 15px 35px }
-  .release { margin-top: 20px }
+  .release { margin-top: 20px; flex-direction: row }
+  .release a { width: auto; padding-inline: 20px }
 }
 @media (max-height: 340px) {
   .origin p { margin-block: 5px }

@@ -21,7 +21,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.5; width: 21px; height: 
 .symbols { position: absolute; width: 0; height: 0 }
 [hidden] { display: none !important }
 ::selection { color: #151009; background: var(--gold) }
-header,.brand,nav,.utilities,.hero-actions,.gold,.controls,.meter,.steps,footer,figcaption,.platform { display: flex; align-items: center }
+header,.brand,nav,.utilities,.hero-actions,.gold,.controls,.meter,.steps,footer,figcaption,.github,.release { display: flex; align-items: center }
 header {
   position: fixed; inset: 0 0 auto; z-index: 5; justify-content: space-between;
   padding: 0 var(--edge); height: clamp(76px,10.8vh,112px);
@@ -97,16 +97,20 @@ h1 span::before,h1 span::after {
 }
 h1 span::after { transform: rotate(180deg); margin-left: -.53em }
 .origin p { font: 400 clamp(18px,min(1.5vw,2.6vh),27px)/1.6 var(--serif); letter-spacing: .2em; padding-left: .2em; margin: 4.2vh 0 5.1vh; text-shadow: 0 2px 10px #000 }
-.hero-actions { justify-content: center; white-space: nowrap }
-.gold,.platform {
+.hero-actions,.release { justify-content: center; gap: clamp(12px,1.1vw,20px); white-space: nowrap }
+.hero-actions a { flex: 1; min-width: 0 }
+.gold,.github {
   font-size: clamp(15px,1.09vw,19px); letter-spacing: .13em; font-weight: 500;
-  justify-content: center; gap: 13px; min-height: clamp(52px,6.5vh,66px);
+  justify-content: center; gap: 10px; min-height: clamp(52px,6.5vh,66px); border-radius: 999px;
 }
 .gold {
-  width: 61%; min-width: 164px; color: #211910; background: linear-gradient(110deg,#ffe3b1,#ebc483 82%,#f9d896);
-  border: 1px solid #ffebb7; border-radius: 3px; box-shadow: 0 4px 36px #ffbd5621;
+  color: #211910; background: linear-gradient(110deg,#ffe3b1,#ebc483 82%,#f9d896);
+  border: 1px solid #ffebb7; box-shadow: 0 4px 36px #ffbd5621;
   transition: transform .3s,box-shadow .3s;
 }
+.github { color: #0d0f12; background: #fff; letter-spacing: .01em; transition: transform .3s,box-shadow .3s }
+.github img { width: 1.2em; height: 1.2em }
+.github:hover { transform: translateY(-2px); box-shadow: 0 4px 28px #fff4 }
 .gold:hover { transform: translateY(-2px); box-shadow: 0 4px 32px #f5bd674d }
 .gold svg { width: 19px; height: 19px }
 .steps button { border: 1px solid #ffedcc9c; border-radius: 50%; transition: background-color .25s,border-color .25s }
@@ -115,7 +119,7 @@ h1 span::after { transform: rotate(180deg); margin-left: -.53em }
 .kicker::before { content: ""; width: 36px; height: 1px; background: var(--gold) }
 .kicker b { margin-left: .5em; font: 20px Georgia,serif }
 h2 { font: 500 clamp(44px,5.2vw,94px)/1.35 var(--serif); letter-spacing: .07em; margin: .3em 0 }
-h2 + p,.ability p,.release p { color: #e6e1d7; letter-spacing: .065em; line-height: 2; font-size: clamp(15px,1.14vw,20px) }
+h2 + p,.ability p { color: #e6e1d7; letter-spacing: .065em; line-height: 2; font-size: clamp(15px,1.14vw,20px) }
 .copy small { display: block; color: var(--gold); margin-top: 14px; letter-spacing: .15em }
 details { margin-top: 4vh; width: fit-content; max-width: 100% }
 summary { display: flex; width: fit-content; align-items: center; gap: 20px; list-style: none; letter-spacing: .13em; padding: 8px 0; border-bottom: var(--hairline) }
@@ -164,9 +168,8 @@ figcaption { position: relative; font-size: 13px; color: #dad2c2; letter-spacing
   background: linear-gradient(#0a0e0f,transparent 35%,#080c0ef5),linear-gradient(#060a10a6,#060a0ec9),url(assets/origin.webp) center 55%/cover;
 }
 #download .kicker::after { content: ""; width: 36px; height: 1px; background: var(--gold) }
-.release { margin-top: 48px; width: 100% }
-.platform { width: fit-content; border-block: var(--hairline); padding: 0 1em; margin: auto; color: var(--gold); font-size: 15px; letter-spacing: .07em }
-.release p { font-size: 14px; color: #e7decd; margin: 20px auto 0 }
+.release { width: 100%; margin-top: clamp(24px,4vh,48px) }
+.release a { padding: 0 clamp(26px,2.3vw,38px) }
 footer { padding: 22px var(--edge); min-height: 86px; color: #b8b2a7; font-size: 12px; border-top: var(--hairline); justify-content: space-between; gap: 16px }
 footer a { color: var(--paper); padding: 10px 0 }
 footer svg { transform: rotate(-90deg); margin-left: 8px; width: 16px }
