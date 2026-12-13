@@ -21,7 +21,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.5; width: 21px; height: 
 .symbols { position: absolute; width: 0; height: 0 }
 [hidden] { display: none !important }
 ::selection { color: #151009; background: var(--gold) }
-header,.brand,nav,.utilities,.hero-actions,.watch,.gold,.controls,.meter,.steps,.video-head,footer,figcaption,.platform { display: flex; align-items: center }
+header,.brand,nav,.utilities,.hero-actions,.gold,.controls,.meter,.steps,footer,figcaption,.platform { display: flex; align-items: center }
 header {
   position: fixed; inset: 0 0 auto; z-index: 5; justify-content: space-between;
   padding: 0 var(--edge); height: clamp(76px,10.8vh,112px);
@@ -40,7 +40,7 @@ nav a[aria-current]::after,nav a[aria-current]::before { opacity: 1 }
 nav a[aria-current]::before { transform: translate(-50%) }
 nav a[aria-current],nav a:hover,button:hover,summary:hover,footer a:hover { color: var(--gold) }
 .utilities { gap: 14px; margin-right: -9px }
-.utilities button,.steps button,.video-head button { width: 44px; height: 44px; display: grid; place-items: center }
+.utilities button,.steps button { width: 44px; height: 44px; display: grid; place-items: center }
 .wave { display: flex; align-items: center; height: 24px; gap: 3px }
 .wave i { background: currentColor; height: 6px; width: 1.5px; border-radius: 2px }
 .wave i:nth-child(2),.wave i:nth-child(6) { height: 13px; animation-delay: -.25s }
@@ -77,7 +77,11 @@ nav a[aria-current],nav a:hover,button:hover,summary:hover,footer a:hover { colo
 .source { margin-top: 15px; color: #e8dbc7; font-size: 13px; letter-spacing: .04em }
 .source a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px }
 .motion .scene:not(.visible) { visibility: hidden }
-#passage { z-index: 1 }
+#passage { z-index: -1; visibility: hidden }
+.flying #passage { visibility: visible }
+.flying .landscape { visibility: hidden }
+.flying .scene::after { opacity: var(--shade) }
+.flying::after { opacity: calc(1 - var(--shade)); content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg,#0508099c,transparent 20%,transparent 84%,#03060855); z-index: -1 }
 .copy { position: relative; z-index: 2; width: min(38vw,530px) }
 .origin .copy { width: clamp(318px,min(27vw,46vh),505px); text-align: center; margin-top: 2.5vh }
 h1 { width: 92%; margin: auto }
@@ -93,23 +97,20 @@ h1 span::before,h1 span::after {
 }
 h1 span::after { transform: rotate(180deg); margin-left: -.53em }
 .origin p { font: 400 clamp(18px,min(1.5vw,2.6vh),27px)/1.6 var(--serif); letter-spacing: .2em; padding-left: .2em; margin: 4.2vh 0 5.1vh; text-shadow: 0 2px 10px #000 }
-.hero-actions { justify-content: center; gap: clamp(26px,2.7vw,60px); white-space: nowrap }
-.gold,.watch,.platform {
+.hero-actions { justify-content: center; white-space: nowrap }
+.gold,.platform {
   font-size: clamp(15px,1.09vw,19px); letter-spacing: .13em; font-weight: 500;
   justify-content: center; gap: 13px; min-height: clamp(52px,6.5vh,66px);
 }
 .gold {
-  width: 48%; color: #211910; background: linear-gradient(110deg,#ffe3b1,#ebc483 82%,#f9d896);
+  width: 61%; min-width: 164px; color: #211910; background: linear-gradient(110deg,#ffe3b1,#ebc483 82%,#f9d896);
   border: 1px solid #ffebb7; border-radius: 3px; box-shadow: 0 4px 36px #ffbd5621;
   transition: transform .3s,box-shadow .3s;
 }
 .gold:hover { transform: translateY(-2px); box-shadow: 0 4px 32px #f5bd674d }
 .gold svg { width: 19px; height: 19px }
-.watch { transition: color .2s }
-.watch span,.steps button { border: 1px solid #ffedcc9c; border-radius: 50%; transition: background-color .25s,border-color .25s }
-.watch span { display: grid; place-items: center; width: 38px; height: 38px }
-.watch svg { width: 17px; height: 17px }
-.watch:hover span,.steps button:hover { border-color: var(--gold); background: #edc48224 }
+.steps button { border: 1px solid #ffedcc9c; border-radius: 50%; transition: background-color .25s,border-color .25s }
+.steps button:hover { border-color: var(--gold); background: #edc48224 }
 .kicker { display: flex; align-items: center; gap: 12px; color: var(--gold); font: 13px/1.6 Arial,sans-serif; letter-spacing: .24em }
 .kicker::before { content: ""; width: 36px; height: 1px; background: var(--gold) }
 .kicker b { margin-left: .5em; font: 20px Georgia,serif }
@@ -157,8 +158,6 @@ li::marker { color: var(--gold); font: 13px Georgia,serif }
 .screens img { width: 100%; position: absolute; height: 100%; object-fit: cover; opacity: 0; transition: opacity .55s }
 .screens img:first-child,.screens img.selected { opacity: 1 }
 figcaption { position: relative; font-size: 13px; color: #dad2c2; letter-spacing: .08em; margin-top: 20px; justify-content: space-between }
-figcaption .watch { color: var(--gold); font-size: inherit; gap: 8px }
-figcaption .watch span { width: 28px; height: 28px }
 #download {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   min-height: calc(var(--vh) - 86px); text-align: center; padding: 110px 20px 80px;
@@ -171,8 +170,3 @@ figcaption .watch span { width: 28px; height: 28px }
 footer { padding: 22px var(--edge); min-height: 86px; color: #b8b2a7; font-size: 12px; border-top: var(--hairline); justify-content: space-between; gap: 16px }
 footer a { color: var(--paper); padding: 10px 0 }
 footer svg { transform: rotate(-90deg); margin-left: 8px; width: 16px }
-dialog { background: #0b1012; color: var(--paper); padding: 0; width: min(92vw,1180px,144vh); border: var(--hairline) }
-dialog::backdrop { background: #020505ed }
-body:has(dialog[open]) { overflow: hidden }
-.video-head { padding: 6px 10px 6px 20px; font-size: 14px; justify-content: space-between }
-video { display: block; width: 100%; aspect-ratio: 16/9; background: #000 }

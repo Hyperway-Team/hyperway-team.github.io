@@ -12,19 +12,17 @@
   <meta property="og:url" content="https://hyperway-team.github.io/">
   <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
   <link rel="preload" href="assets/origin.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="responsive.css">
-  <script src="passage.js" defer></script>
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="responsive.css?v=2">
+  <script src="passage.js?v=2" defer></script>
+  <script src="site.js?v=2" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 4.2 10 3v8H1zm10.5-1.4L23 1v10H11.5zM1 12.5h9v8.2l-9-1.3zm10.5 0H23V23l-11.5-1.9z"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
-    <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M7 4.5 20 12 7 19.5z"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
     <symbol id="collapse" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
   </svg>
 
   <header>
@@ -47,6 +45,7 @@
   <main>
     <div class="journey">
       <div class="stage">
+        <canvas id="passage" aria-hidden="true"></canvas>
         <section class="scene origin" id="home" data-name="起源之室">
           <img class="landscape" src="assets/origin.webp" alt="概念图，探索者站在层层书架之间，望向泛着金光的高维回廊" fetchpriority="high">
           <div class="copy">
@@ -54,7 +53,6 @@
             <p>穿过书架，走进时间深处</p>
             <div class="hero-actions">
               <a class="gold" href="#download"><svg><use href="#windows"/></svg>下载游戏</a>
-              <button class="watch"><span><svg><use href="#play"/></svg></span>实机演示</button>
             </div>
           </div>
         </section>
@@ -102,7 +100,6 @@
           </div>
         </section>
 
-        <canvas id="passage" aria-hidden="true"></canvas>
         <div class="controls">
           <div class="meter" aria-hidden="true"><span>01</span><div><i></i></div>04</div>
           <a class="scroll" href="#gate" aria-label="向下滚动到下一幕"><i></i><span>向下滚动</span></a>
@@ -139,7 +136,7 @@
           <img src="assets/passage.webp" loading="lazy" alt="实机画面，在失重的回廊中漂浮">
           <img src="assets/grasp.webp" loading="lazy" alt="实机画面，右手拿着滤芯穿过回廊">
         </div>
-        <figcaption>Windows 试玩版 · 实机画面 <button class="watch"><span><svg><use href="#play"/></svg></span>实机演示</button></figcaption>
+        <figcaption>Windows 试玩版 · 实机截图</figcaption>
       </figure>
     </section>
 
@@ -156,13 +153,9 @@
 
   <footer>
     <span>© 2026 Hyperway Team</span>
-    <span>时空之旅为概念画面，游戏画面见实机演示。</span>
+    <span>时空之旅为概念画面，游戏画面见探索玩法。</span>
     <a href="#home">返回顶部 <svg><use href="#arrow"/></svg></a>
   </footer>
 
-  <dialog aria-label="维途实机演示">
-    <div class="video-head"><span>携物穿越　·　Windows 试玩版 0.6.24</span><button aria-label="关闭演示" autofocus><svg><use href="#close"/></svg></button></div>
-    <video controls playsinline preload="none" poster="assets/gameplay.webp" src="assets/gameplay.mp4" aria-label="从失重回廊拿起滤芯，穿越到轨道栖居站后松手。无旁白。"></video>
-  </dialog>
 </body>
 </html>

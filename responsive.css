@@ -27,8 +27,7 @@
   .meter div { width: 74px }
   .steps { gap: 9px }
   .origin .copy { width: 285px }
-  .gold,.watch { font-size: 14px; gap: 10px }
-  .hero-actions { gap: 22px }
+  .gold { font-size: 14px; gap: 10px }
   .origin p { font-size: 16px }
   .copy { width: 49vw }
   ol { grid-template-columns: repeat(2,auto) }
@@ -49,10 +48,7 @@
   h1 { width: min(62vw,24svh,290px) }
   h1 span { font-size: clamp(11px,1.58svh,18px); letter-spacing: .42em; margin-top: 1.2svh }
   .origin p { font-size: clamp(15px,1.94svh,20px); margin: 2.3svh 0 3svh }
-  .hero-actions { gap: 7vw }
-  .gold,.watch { min-height: 48px; font-size: 15px }
-  .gold { width: 45% }
-  .watch span { height: 33px; width: 33px }
+  .gold { min-height: 48px; font-size: 15px; width: 60% }
   .controls { bottom: max(3svh,calc(env(safe-area-inset-bottom) + 8px)) }
   .scroll span,.steps span { display: none }
   .scroll { width: 44px; height: 44px; justify-content: center }
@@ -80,13 +76,11 @@
   #download { min-height: 82svh; background-position: 70% center }
   #download > p { font-size: 13px }
   .release p { max-width: 270px; text-wrap: balance }
-  .video-head { font-size: 12px; padding: 2px 4px 2px 12px }
   footer { padding-block: 18px calc(18px + env(safe-area-inset-bottom)); row-gap: 4px }
 }
 @media (max-width: 374px), (max-height: 670px) and (orientation: portrait) {
   .origin .copy { width: 100% }
-  .hero-actions { gap: 18px }
-  .gold,.watch { min-height: 44px; font-size: 14px }
+  .gold { min-height: 44px; font-size: 14px }
   .origin p { margin: 1.6svh 0 2svh; font-size: 14px }
   h1 { width: 24svh }
   .origin .landscape { height: 65% }
@@ -112,9 +106,8 @@
   h1 { width: 46vh; max-width: 88% }
   h1 span { font-size: 12px; margin-top: 1vh; letter-spacing: .38em }
   .origin p { font-size: 14px; margin: 2.6vh 0 3.5vh }
-  .gold,.watch { min-height: 42px; gap: 8px; font-size: 13px }
+  .gold { min-height: 42px; gap: 8px; font-size: 13px }
   .gold svg { width: 16px }
-  .watch span { width: 29px; height: 29px }
   .controls { bottom: 9px }
   .copy { width: min(55vw,480px) }
   .copy h2 { font-size: clamp(24px,7vh,40px); margin: 4px 0 }
@@ -132,7 +125,6 @@
   #playstyle { padding: 80px 5vw 40px }
   #download { padding: 70px 15px 35px }
   .release { margin-top: 20px }
-  dialog { width: min(85vw,135vh) }
 }
 @media (max-height: 340px) {
   .origin p { margin-block: 5px }
@@ -143,6 +135,6 @@
   *,*::after,*::before { transition: none !important; animation: none !important }
 }
 @media (scripting: none) {
-  .watch,.utilities,nav { display: none }
+  .utilities,nav { display: none }
   .ability button::after { content: none }
 }

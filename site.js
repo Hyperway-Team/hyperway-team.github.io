@@ -8,15 +8,12 @@ const journey = one('.journey');
 const controls = one('.controls');
 const chapters = [...scenes, one('#playstyle'), one('#download')];
 const preferStill = matchMedia('(prefers-reduced-motion: reduce)');
-const portrait = matchMedia('(max-aspect-ratio: 1/1)');
 const clamp = x => Math.max(0, Math.min(1, x));
 const smooth = x => clamp(x) ** 2 * (3 - 2 * clamp(x));
 const last = scenes.length - 1;
-const player = one('dialog');
-const video = one('video');
 const header = one('header');
 const menu = one('#menu');
-const passage = window.createPassage?.(one('#passage'));
+const passage = window.createPassage?.(one('#passage'), scenes);
 
 let distance, active = -1, frame, previousTime, camera = 0;
 let moving = false;
@@ -63,19 +60,17 @@ function paint(position) {
     const show = (i === base && travel < 1) || (incoming && travel > 0);
     scene.classList.toggle('visible', show);
     if (!show) return;
-    const art = scene.querySelector('.landscape');
     const copy = scene.querySelector('.copy');
     const depth = incoming ? travel - 1 : travel;
-    const zoom = incoming ? 1 + .28 * (1 - travel) : 1 + (i ? .48 : 1.25) * travel ** 1.6;
-    const offset = !still && !i && !incoming ? -(portrait.matches ? 0 : 14) * (zoom - 1) : 0;
-    const disabled = i !== active || Math.abs(depth) > .28;
+    const offset = incoming ? 1 - t : t;
+    const opacity = still ? 1 : 1 - smooth((offset - .060) / (i ? .135 : .093));
+    const disabled = i !== active || opacity < .2;
     if (scene.inert !== disabled) scene.inert = disabled;
-    art.style.transform = 'translate3d(' + offset + '%,0,0) scale(' + zoom + ')';
     scene.style.opacity = incoming ? smooth((travel - .24) / .48) : 1 - smooth((travel - .46) / .47);
-    copy.style.opacity = 1 - smooth((Math.abs(depth) - .03) / .36);
-    copy.style.transform = 'translate3d(0,' + (-depth * 105) + 'px,0)';
+    copy.style.opacity = opacity;
+    copy.style.transform = 'translate3d(0,' + (-depth * 170) + 'px,0)';
   });
-  passage?.seek(base, travel, position, still);
+  passage?.seek(position, still);
 }
 
 function update(now) {
@@ -94,7 +89,7 @@ function schedule() {
 }
 function measure() {
   distance = journey.offsetHeight - stage.offsetHeight;
-  passage?.resize();
+  passage?.resize(preferStill.matches);
   camera = progress();
   schedule();
 }
@@ -111,7 +106,7 @@ function visit(index, instant = false) {
   const destination = index <= last ? distance * index / last : chapters[index].offsetTop;
   const from = scrollY;
   const start = performance.now();
-  const duration = preferStill.matches || instant ? 0 : Math.min(990, 560 + Math.abs(destination - from) * .1);
+  const duration = preferStill.matches || instant ? 0 : Math.min(1900, 1050 + Math.abs(destination - from) * .22);
   moving = true;
   function slide(now) {
     const p = duration ? clamp((now - start) / duration) : 1;
@@ -154,7 +149,7 @@ for (const event of ['wheel','touchstart','pointerdown']) {
   window.addEventListener(event, cancelJump, { passive: true });
 }
 window.addEventListener('keydown', e => {
-  if (player.open || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
   cancelJump();
   if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
     setMenu(false);
@@ -239,21 +234,6 @@ document.addEventListener('fullscreenchange', () => {
   fullscreen.setAttribute('aria-label', fullscreen.title);
   fullscreen.querySelector('use').setAttribute('href', full ? '#collapse' : '#expand');
 });
-
-for (const button of all('.watch')) button.onclick = () => {
-  player.showModal();
-  video.play().catch(() => { /* Native play remains available. */ });
-};
-function closeVideo() {
-  video.pause();
-  player.close();
-}
-player.querySelector('button').onclick = closeVideo;
-player.addEventListener('cancel', () => video.pause());
-player.addEventListener('click', event => {
-  if (event.target === player) closeVideo();
-});
-player.addEventListener('close', () => video.pause());
 
 document.documentElement.classList.add('motion');
 measure();
