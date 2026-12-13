@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>维途 Hyperway · 第一人称时空探索游戏</title>
+  <meta name="description" content="推开卧室的书架，沿着高维回廊探索三处地点、十八个时刻。维途是一款支持手势与键鼠的 Windows 第一人称时空探索游戏。">
+  <meta name="theme-color" content="#0c1112">
+  <meta property="og:title" content="维途 Hyperway">
+  <meta property="og:description" content="穿过书架，走进时间深处。">
+  <meta property="og:image" content="https://hyperway-team.github.io/assets/origin.webp">
+  <meta property="og:url" content="https://hyperway-team.github.io/">
+  <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/origin.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script src="passage.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 4.2 10 3v8H1zm10.5-1.4L23 1v10H11.5zM1 12.5h9v8.2l-9-1.3zm10.5 0H23V23l-11.5-1.9z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M7 4.5 20 12 7 19.5z"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="collapse" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+  </svg>
+
+  <header>
+    <a class="brand" href="#home" aria-label="维途首页"><img src="assets/seal.svg" width="41" height="43" alt="">HYPERWAY</a>
+    <nav aria-label="主导航" id="navigation">
+      <a href="#home" aria-current="location">首页</a>
+      <a href="#gate">时空之旅</a>
+      <a href="#playstyle">探索玩法</a>
+      <a href="#download">游戏下载</a>
+    </nav>
+    <div class="utilities">
+      <button id="sound" title="开启环境音" aria-label="环境音" aria-pressed="false" hidden>
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button id="fullscreen" title="进入全屏" aria-label="进入全屏" hidden><svg><use href="#expand"/></svg></button>
+      <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="导航菜单"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <div class="journey">
+      <div class="stage">
+        <section class="scene origin" id="home" data-name="起源之室">
+          <img class="landscape" src="assets/origin.webp" alt="概念图，探索者站在层层书架之间，望向泛着金光的高维回廊" fetchpriority="high">
+          <div class="copy">
+            <h1><img src="assets/title.svg" alt="维途"><span lang="en">HYPERWAY</span></h1>
+            <p>穿过书架，走进时间深处</p>
+            <div class="hero-actions">
+              <a class="gold" href="#download"><svg><use href="#windows"/></svg>下载游戏</a>
+              <button class="watch"><span><svg><use href="#play"/></svg></span>实机演示</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="scene" id="gate" data-name="北京永定门">
+          <img class="landscape" src="assets/gate.webp" alt="概念图，夕阳下的北京永定门城楼" fetchpriority="low">
+          <div class="copy">
+            <div class="kicker">时空之旅 <b>01</b> / 03</div>
+            <h2>北京永定门</h2>
+            <p>从卧室书架后的暗门出发，沿着高维回廊飞入老北京。站在城楼脚下，回望双楼并立的旧景，再看拆除后的空地上如何重新立起屋檐。</p>
+            <small>历史场景 · 含结构示意与现代复建</small>
+            <details>
+              <summary>浏览六个时刻</summary>
+              <ol><li>拆楼前双楼</li><li>局部拆除</li><li>拆楼后</li><li>复建施工</li><li>复建檐部装配</li><li>现代复建</li></ol>
+            </details>
+          </div>
+        </section>
+
+        <section class="scene" id="orbit" data-name="轨道栖居站">
+          <img class="landscape" src="assets/orbit.webp" alt="概念图，透过轨道栖居站的舷窗看见地球弧线" fetchpriority="low">
+          <div class="copy">
+            <div class="kicker">时空之旅 <b>02</b> / 03</div>
+            <h2>轨道栖居站</h2>
+            <p>抓住漂浮的滤芯，带它穿过回廊，抵达地球上空。沿着舷窗寻找第一道支撑梁，看看这座太空家园从建成到废弃，还剩下什么。</p>
+            <small>原创科幻 · 近地轨道</small>
+            <details>
+              <summary>浏览六个时刻</summary>
+              <ol><li>建设骨架</li><li>安装设备</li><li>运行期</li><li>停止维护</li><li>检修区拆整</li><li>废弃期</li></ol>
+            </details>
+          </div>
+        </section>
+
+        <section class="scene" id="tide" data-name="听潮庭">
+          <img class="landscape" src="assets/tide.webp" alt="概念图，异星潮汐漫过石鳍环绕的庭院" fetchpriority="low">
+          <div class="copy">
+            <div class="kicker">时空之旅 <b>03</b> / 03</div>
+            <h2>听潮庭</h2>
+            <p>脚下的桥岸正一点点沉入潮水。逆着时间回到石鳍断裂之前，走过那段如今已经消失的路。</p>
+            <small>原创科幻 · 异星遗迹</small>
+            <details>
+              <summary>浏览六个时刻</summary>
+              <ol><li>庭院完整</li><li>石鳍断裂中</li><li>荒废损坏</li><li>淤积中</li><li>桥岸沉降</li><li>潮水侵蚀后</li></ol>
+            </details>
+          </div>
+        </section>
+
+        <canvas id="passage" aria-hidden="true"></canvas>
+        <div class="controls">
+          <div class="meter" aria-hidden="true"><span>01</span><div><i></i></div>04</div>
+          <a class="scroll" href="#gate"><i></i><span>向下滚动</span></a>
+          <div class="steps">
+            <span aria-live="polite">起源之室</span>
+            <button id="prev" aria-label="上一幕"><svg><use href="#arrow"/></svg></button>
+            <button id="next" aria-label="下一幕"><svg><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="playstyle">
+      <div class="features">
+        <div class="kicker" lang="en">GAMEPLAY</div>
+        <h2>探索玩法</h2>
+        <p>第一人称穿行三地，走进十八个时刻。<br>用摄像头手势或键鼠，决定下一步去哪里。</p>
+        <div class="ability">
+          <h3><button aria-expanded="true" aria-controls="time"><span>01</span>回溯时间</button></h3>
+          <p id="time">让时间停在断桥边，再倒回桥面完好的那一刻。选择一个时刻进入，走近看每一块石头。</p>
+        </div>
+        <div class="ability">
+          <h3><button aria-expanded="false" aria-controls="gravity"><span>02</span>改变重力</button></h3>
+          <p id="gravity">翻转重力，让墙面成为脚下的路。切换到失重状态，就能松开双手，看物件在身边漂浮。</p>
+        </div>
+        <div class="ability">
+          <h3><button aria-expanded="false" aria-controls="travel"><span>03</span>携物穿梭</button></h3>
+          <p id="travel">握住滤芯，飞过不同时空交汇的地方。到了另一个年代，手上仍是同一件东西。</p>
+        </div>
+      </div>
+      <figure>
+        <div class="screens">
+          <img src="assets/ruins.webp" loading="lazy" alt="实机画面，从高处俯瞰听潮庭的石鳍与桥面">
+          <img src="assets/passage.webp" loading="lazy" alt="实机画面，在失重的回廊中漂浮">
+          <img src="assets/grasp.webp" loading="lazy" alt="实机画面，右手拿着滤芯穿过回廊">
+        </div>
+        <figcaption>Windows 试玩版 · 实机画面 <button class="watch"><span><svg><use href="#play"/></svg></span>实机演示</button></figcaption>
+      </figure>
+    </section>
+
+    <section id="download">
+      <div class="kicker" lang="en">HYPERWAY</div>
+      <h2>下载维途</h2>
+      <p>Windows x64　·　离线游玩　·　手势或键鼠</p>
+      <div class="release">
+        <span class="platform"><svg><use href="#windows"/></svg>Windows 版 · 尚未开放下载</span>
+        <p>正式版发布后，可在这里获取安装包。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Hyperway Team</span>
+    <span>时空之旅为概念画面，游戏画面见实机演示。</span>
+    <a href="#home">返回顶部 <svg><use href="#arrow"/></svg></a>
+  </footer>
+
+  <dialog aria-label="维途实机演示">
+    <div class="video-head"><span>携物穿越　·　Windows 试玩版 0.6.24</span><button aria-label="关闭演示" autofocus><svg><use href="#close"/></svg></button></div>
+    <video controls playsinline preload="none" poster="assets/gameplay.webp" src="assets/gameplay.mp4" aria-label="从失重回廊拿起滤芯，穿越到轨道栖居站后松手。无旁白。"></video>
+  </dialog>
+</body>
+</html>
