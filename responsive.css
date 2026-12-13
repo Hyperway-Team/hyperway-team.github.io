@@ -95,7 +95,8 @@
   nav { padding-inline: 10px }
   .brand { font-size: 12px }
   .copy small { margin-top: 5px }
-  .scene:not(.origin) { padding-bottom: 74px }
+  .source { margin-top: 7px; font-size: 12px }
+  .scene:not(.origin) { padding: 74px var(--edge) }
   .scene:not(.origin)::after { background: linear-gradient(#070d10ab,transparent 18%,#080e11cf 45%,#080e11 68%) }
   .scene h2 { font-size: 30px }
   .scene p,summary { font-size: 13px }
@@ -123,7 +124,8 @@
   details { margin-top: 6px }
   summary { font-size: 13px; padding: 5px 0 }
   .scene:has(details[open]) .copy p { display: none }
-  ol { grid-template-columns: repeat(3,auto); font-size: 12px }
+  .source { margin-top: 7px; font-size: 11px }
+  ol { grid-template-columns: repeat(3,auto); font-size: 12px; margin-top: 6px; gap: 5px }
   .scroll span { display: none }
   .steps button { width: 40px; height: 40px }
   .features h2 { font-size: 32px }
@@ -131,6 +133,11 @@
   #download { padding: 70px 15px 35px }
   .release { margin-top: 20px }
   dialog { width: min(85vw,135vh) }
+}
+@media (max-height: 340px) {
+  .origin p { margin-block: 5px }
+  h1 { width: 39vh }
+  .motion .origin .copy { max-height: 100%; overflow-y: auto }
 }
 @media (prefers-reduced-motion: reduce) {
   *,*::after,*::before { transition: none !important; animation: none !important }

@@ -72,7 +72,10 @@ nav a[aria-current],nav a:hover,button:hover,summary:hover,footer a:hover { colo
 }
 .motion .journey { height: calc(var(--vh) + 390vh); height: calc(var(--vh) + 390svh) }
 .motion .stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; isolation: isolate }
-.motion .scene { position: absolute; inset: 0; min-height: 0 }
+.motion .scene { position: absolute; inset: 0; height: 100%; min-height: 0 }
+.motion .scene:not(.origin) .copy { max-height: 100%; overflow-y: auto; scrollbar-width: thin; padding: 5px }
+.source { margin-top: 15px; color: #e8dbc7; font-size: 13px; letter-spacing: .04em }
+.source a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px }
 .motion .scene:not(.visible) { visibility: hidden }
 #passage { z-index: 1 }
 .copy { position: relative; z-index: 2; width: min(38vw,530px) }
@@ -173,4 +176,3 @@ dialog::backdrop { background: #020505ed }
 body:has(dialog[open]) { overflow: hidden }
 .video-head { padding: 6px 10px 6px 20px; font-size: 14px; justify-content: space-between }
 video { display: block; width: 100%; aspect-ratio: 16/9; background: #000 }
-

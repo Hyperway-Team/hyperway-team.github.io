@@ -68,7 +68,8 @@ function paint(position) {
     const depth = incoming ? travel - 1 : travel;
     const zoom = incoming ? 1 + .28 * (1 - travel) : 1 + (i ? .48 : 1.25) * travel ** 1.6;
     const offset = !still && !i && !incoming ? -(portrait.matches ? 0 : 14) * (zoom - 1) : 0;
-    scene.inert = i !== active || Math.abs(depth) > .28;
+    const disabled = i !== active || Math.abs(depth) > .28;
+    if (scene.inert !== disabled) scene.inert = disabled;
     art.style.transform = 'translate3d(' + offset + '%,0,0) scale(' + zoom + ')';
     scene.style.opacity = incoming ? smooth((travel - .24) / .48) : 1 - smooth((travel - .46) / .47);
     copy.style.opacity = 1 - smooth((Math.abs(depth) - .03) / .36);
@@ -105,6 +106,8 @@ function cancelJump() {
 function visit(index, instant = false) {
   cancelJump();
   setMenu(false);
+  measure();
+  if (index <= last) scenes[index].querySelector('.copy').scrollTop = 0;
   const destination = index <= last ? distance * index / last : chapters[index].offsetTop;
   const from = scrollY;
   const start = performance.now();
@@ -153,14 +156,26 @@ for (const event of ['wheel','touchstart','pointerdown']) {
 window.addEventListener('keydown', e => {
   if (player.open || e.altKey || e.ctrlKey || e.metaKey) return;
   cancelJump();
-  if (e.key === 'Escape') setMenu(false);
-  if (active <= last && ['ArrowLeft','ArrowRight'].includes(e.key)) {
+  if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menu.focus();
+  }
+  const usesChapters = e.target === document.body || controls.contains(e.target);
+  if (usesChapters && active <= last && ['ArrowLeft','ArrowRight'].includes(e.key)) {
     e.preventDefault();
     one(e.key === 'ArrowRight' ? '#next' : '#prev').click();
   }
 });
 window.addEventListener('scroll', schedule, { passive: true });
-window.addEventListener('resize', measure);
+window.addEventListener('resize', () => {
+  const previous = distance;
+  const location = camera / last;
+  measure();
+  if (active <= last && !moving && Math.abs(distance - previous) > previous * .08) {
+    window.scrollTo(0, location * distance);
+    camera = progress();
+  }
+});
 preferStill.addEventListener('change', measure);
 
 const abilities = all('.ability button');
@@ -229,9 +244,14 @@ for (const button of all('.watch')) button.onclick = () => {
   player.showModal();
   video.play().catch(() => { /* Native play remains available. */ });
 };
-player.querySelector('button').onclick = () => player.close();
+function closeVideo() {
+  video.pause();
+  player.close();
+}
+player.querySelector('button').onclick = closeVideo;
+player.addEventListener('cancel', () => video.pause());
 player.addEventListener('click', event => {
-  if (event.target === player) player.close();
+  if (event.target === player) closeVideo();
 });
 player.addEventListener('close', () => video.pause());
 
